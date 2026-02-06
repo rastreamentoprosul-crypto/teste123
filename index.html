@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureCar Pro | Rastreamento Veicular Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#0ea5e9',
+                        secondary: '#6366f1',
+                        accent: '#f59e0b',
+                        dark: '#0f172a',
+                        darker: '#020617',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-effect {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .hover-lift:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        .price-tag::before {
+            content: 'R$';
+            font-size: 0.5em;
+            vertical-align: super;
+            margin-right: 2px;
+        }
+    </style>
+</head>
+<body class="bg-darker text-gray-100 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-effect border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <div class="w-10 h-10 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                        <i class="fas fa-satellite-dish text-white text-xl"></i>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight">Secure<span class="text-primary">Car</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#produtos" class="hover:text-primary transition-colors">Produtos</a>
+                    <a href="#afiliados" class="hover:text-primary transition-colors">Programa de Afiliados</a>
+                    <a href="#calculadora" class="hover:text-primary transition-colors">Calculadora</a>
+                    <a href="#depoimentos" class="hover:text-primary transition-colors">Depoimentos</a>
+                </div>
+
+                <button onclick="scrollToSection('contato')" class="bg-gradient-to-r from-primary to-secondary px-6 py-3 rounded-full font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:scale-105">
+                    Falar com Especialista
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="60" height="60" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"%3E%3Cg fill="none" fill-rule="evenodd"%3E%3Cg fill="%239C92AC" fill-opacity="0.05"%3E%3Cpath d="M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z"/%3E%3C/g%3E%3C/g%3E%3C/svg%3E')] opacity-20"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8 animate-slide-up">
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-primary text-sm font-medium">
+                        <span class="flex h-2 w-2 rounded-full bg-primary mr-2 animate-pulse"></span>
+                        Mais de 430 mil veículos roubados no Brasil em 2024
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-7xl font-bold leading-tight">
+                        Proteção <span class="gradient-text">Total</span> para seu Veículo
+                    </h1>
+                    
+                    <p class="text-xl text-gray-400 leading-relaxed max-w-lg">
+                        Rastreadores veiculares de alta precisão com tecnologia 4G, bloqueio remoto e monitoramento 24h. Recupere seu veículo em minutos, não em dias.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button onclick="scrollToSection('produtos')" class="bg-gradient-to-r from-primary to-secondary px-8 py-4 rounded-full font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transition-all transform hover:scale-105 flex items-center justify-center gap-2">
+                            Ver Planos e Preços
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                        <button onclick="openSimulator()" class="px-8 py-4 rounded-full font-bold text-lg border border-gray-700 hover:border-primary hover:bg-primary/5 transition-all flex items-center justify-center gap-2">
+                            <i class="fas fa-calculator"></i>
+                            Simular Proteção
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-6 text-sm text-gray-500">
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Instalação em 24h</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Sem fidelidade</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fas fa-check-circle text-green-500"></i>
+                            <span>Suporte 24/7</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-full blur-3xl animate-pulse-slow"></div>
+                    <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80" alt="Carro protegido" class="relative rounded-2xl shadow-2xl border border-gray-800 animate-float">
+                    
+                    <!-- Floating Card -->
+                    <div class="absolute -bottom-6 -left-6 bg-gray-900 p-4 rounded-xl border border-gray-800 shadow-xl animate-float" style="animation-delay: 1s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-green-500/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-green-500 text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Localização em tempo real</p>
+                                <p class="font-bold text-green-400">Rastreando agora</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stats Card -->
+                    <div class="absolute -top-6 -right-6 bg-gray-900 p-4 rounded-xl border border-gray-800 shadow-xl animate-float" style="animation-delay: 2s;">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center">
+                                <i class="fas fa-shield-alt text-primary text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-400">Taxa de recuperação</p>
+                                <p class="font-bold text-primary">98.5%</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="py-12 border-y border-gray-800 bg-dark/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                <div class="space-y-2">
+                    <p class="text-3xl font-bold text-primary">15k+</p>
+                    <p class="text-gray-400 text-sm">Veículos Protegidos</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-3xl font-bold text-secondary">R$ 50Mi+</p>
+                    <p class="text-gray-400 text-sm">Em Veículos Recuperados</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-3xl font-bold text-accent">4.9/5</p>
+                    <p class="text-gray-400 text-sm">Avaliação dos Clientes</p>
+                </div>
+                <div class="space-y-2">
+                    <p class="text-3xl font-bold text-green-500">15min</p>
+                    <p class="text-gray-400 text-sm">Tempo Médio de Resposta</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="produtos" class="py-20 lg:py-32">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-4xl font-bold mb-4">Escolha seu <span class="gradient-text">Pacote de Proteção</span></h2>
+                <p class="text-gray-400 text-lg">Equipamentos homologados pela Anatel com instalação profissional inclusa. Todos os planos incluem app próprio e suporte técnico.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="glass-effect rounded-2xl p-8 hover-lift relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-gray-800 text-xs font-bold px-3 py-1 rounded-bl-lg">MAIS VENDIDO</div>
+                    
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Starter GPS</h3>
+                        <p class="text-gray-400 text-sm">Ideal para proteção básica do dia a dia</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-5xl font-bold price-tag">299</span>
+                            <span class="text-gray-500">,00</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">+ R$ 39,90/mês monitoramento</p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            <span class="text-gray-300">Rastreador TKStar TK905</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            <span class="text-gray-300">Instalação inclusa</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            <span class="text-gray-300">App em tempo real</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            <span class="text-gray-300">Alerta de movimento</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-primary"></i>
+                            <span class="text-gray-300">Histórico de 30 dias</span>
+                        </div>
+                        <div class="flex items-center gap-3 text-gray-600">
+                            <i class="fas fa-times"></i>
+                            <span>Bloqueio remoto</span>
+                        </div>
+                    </div>
+
+                    <button onclick="selectPlan('starter')" class="w-full py-3 rounded-xl border border-primary text-primary font-semibold hover:bg-primary hover:text-white transition-all">
+                        Escolher Starter
+                    </button>
+                </div>
+
+                <!-- Pro Plan -->
+                <div class="glass-effect rounded-2xl p-8 hover-lift relative overflow-hidden border-2 border-primary transform scale-105 shadow-2xl shadow-primary/20">
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-secondary"></div>
+                    <div class="absolute top-4 right-4 bg-primary text-xs font-bold px-3 py-1 rounded-full">RECOMENDADO</div>
+                    
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Pro Fleet</h3>
+                        <p class="text-gray-400 text-sm">Controle total com bloqueio remoto</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-5xl font-bold price-tag">499</span>
+                            <span class="text-gray-500">,00</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">+ R$ 59,90/mês monitoramento</p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-green-400"></i>
+                            <span class="text-gray-300 font-semibold">Rastreador Accurate GT06N</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-green-400"></i>
+                            <span class="text-gray-300">Instalação premium inclusa</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-green-400"></i>
+                            <span class="text-gray-300">Bloqueio remoto do motor</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-green-400"></i>
+                            <span class="text-gray-300">Sensor de combustível</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-green-400"></i>
+                            <span class="text-gray-300">Cerca virtual ilimitada</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-green-400"></i>
+                            <span class="text-gray-300">Histórico de 90 dias</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-green-400"></i>
+                            <span class="text-gray-300">Suporte prioritário 24/7</span>
+                        </div>
+                    </div>
+
+                    <button onclick="selectPlan('pro')" class="w-full py-3 rounded-xl bg-gradient-to-r from-primary to-secondary text-white font-semibold hover:shadow-lg hover:shadow-primary/30 transition-all transform hover:scale-105">
+                        Escolher Pro Fleet
+                    </button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="glass-effect rounded-2xl p-8 hover-lift relative overflow-hidden border border-accent/30">
+                    <div class="absolute top-0 right-0 bg-accent/20 text-accent text-xs font-bold px-3 py-1 rounded-bl-lg">PARA FROTAS</div>
+                    
+                    <div class="mb-6">
+                        <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                        <p class="text-gray-400 text-sm">Solução completa para empresas</p>
+                    </div>
+
+                    <div class="mb-6">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-5xl font-bold price-tag">799</span>
+                            <span class="text-gray-500">,00</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mt-1">+ R$ 89,90/mês por veículo</p>
+                    </div>
+
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-accent"></i>
+                            <span class="text-gray-300">Rastreador TK303G 4G</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-accent"></i>
+                            <span class="text-gray-300">Instalação corporativa</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-accent"></i>
+                            <span class="text-gray-300">Dashboard gerencial</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-accent"></i>
+                            <span class="text-gray-300">Relatórios de produtividade</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-accent"></i>
+                            <span class="text-gray-300">API de integração</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-accent"></i>
+                            <span class="text-gray-300">Gerente de conta dedicado</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <i class="fas fa-check text-accent"></i>
+                            <span class="text-gray-300">Garantia estendida 2 anos</span>
+                        </div>
+                    </div>
+
+                    <button onclick="selectPlan('enterprise')" class="w-full py-3 rounded-xl border border-accent text-accent font-semibold hover:bg-accent hover:text-white transition-all">
+                        Falar com Consultor
+                    </button>
+                </div>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="mt-16 glass-effect rounded-2xl p-8 overflow-x-auto">
+                <h3 class="text-2xl font-bold mb-6 text-center">Comparativo Completo de Funcionalidades</h3>
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="border-b border-gray-800">
+                            <th class="pb-4 text-gray-400 font-medium">Recurso</th>
+                            <th class="pb-4 text-center">Starter</th>
+                            <th class="pb-4 text-center text-primary">Pro Fleet</th>
+                            <th class="pb-4 text-center text-accent">Enterprise</th>
+                        </tr>
+                    </thead>
+                    <tbody class="space-y-4">
+                        <tr class="border-b border-gray-800/50">
+                            <td class="py-4">Rastreamento em tempo real</td>
+                            <td class="text-center"><i class="fas fa-check text-green-500"></i></td>
+                            <td class="text-center"><i class="fas fa-check text-green-500"></i></td>
+                            <td class="text-center"><i class="fas fa-check text-green-500"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-800/50">
+                            <td class="py-4">Bloqueio remoto do motor</td>
+                            <td class="text-center"><i class="fas fa-times text-gray-600"></i></td>
+                            <td class="text-center"><i class="fas fa-check text-green-500"></i></td>
+                            <td class="text-center"><i class="fas fa-check text-green-500"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-800/50">
+                            <td class="py-4">Escuta ambiente</td>
+                            <td class="text-center"><i class="fas fa-times text-gray-600"></i></td>
+                            <td class="text-center"><i class="fas fa-check text-green-500"></i></td>
+                            <td class="text-center"><i class="fas fa-check text-green-500"></i></td>
+                        </tr>
+                        <tr class="border-b border-gray-800/50">
+                            <td class="py-4">Histórico de rotas</td>
+                            <td class="text-center">30 dias</td>
+                            <td class="text-center">90 dias</td>
+                            <td class="text-center">Ilimitado</td>
+                        </tr>
+                        <tr class="border-b border-gray-800/50">
+                            <td class="py-4">Cerca virtual</td>
+                            <td class="text-center">3 áreas</td>
+                            <td class="text-center">Ilimitado</td>
+                            <td class="text-center">Ilimitado + Polígonos</td>
+                        </tr>
+                        <tr>
+                            <td class="py-4">Suporte técnico</td>
+                            <td class="text-center">Horário comercial</td>
+                            <td class="text-center">24/7 Prioritário</td>
+                            <td class="text-center">Gerente dedicado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Affiliate Program Section -->
+    <section id="afiliados" class="py-20 lg:py-32 bg-gradient-to-b from-dark to-darker relative overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg width="100" height="100" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"%3E%3Cpath d="M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z" fill="%239C92AC" fill-opacity="0.03" fill-rule="evenodd"/%3E%3C/svg%3E')]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 border border-accent/20 text-accent text-sm font-medium mb-6">
+                        <i class="fas fa-hand-holding-usd mr-2"></i>
+                        Programa de Afiliados
+                    </div>
+                    
+                    <h2 class="text-4xl font-bold mb-6">Ganhe <span class="text-accent">R$ 100 a R$ 500</span> por venda indicada</h2>
+                    
+                    <p class="text-gray-400 text-lg mb-8">
+                        Junte-se ao nosso programa de afiliados e transforme sua rede em renda recorrente. Você indica, nós instalamos e você recebe. Simples assim.
+                    </p>
+
+                    <div class="space-y-6 mb-8">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <span class="text-accent font-bold">1</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Cadastro Gratuito</h4>
+                                <p class="text-gray-400 text-sm">Cadastre-se em menos de 2 minutos. Sem taxas, sem burocracia.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <span class="text-accent font-bold">2</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Divulgue seu Link</h4>
+                                <p class="text-gray-400 text-sm">Receba um site exclusivo com sua identidade visual e link personalizado.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center flex-shrink-0">
+                                <span class="text-accent font-bold">3</span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold mb-1">Receba suas Comissões</h4>
+                                <p class="text-gray-400 text-sm">Ganhe R$ 100 (Starter), R$ 200 (Pro) ou R$ 500 (Enterprise) por venda confirmada.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-effect rounded-xl p-6 border border-accent/20">
+                        <h4 class="font-bold mb-4 flex items-center gap-2">
+                            <i class="fas fa-chart-line text-accent"></i>
+                            Simulação de Ganhos
+                        </h4>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center py-2 border-b border-gray-800">
+                                <span class="text-gray-400">5 vendas Starter/mês</span>
+                                <span class="font-bold text-accent">R$ 500,00</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2 border-b border-gray-800">
+                                <span class="text-gray-400">10 vendas Pro/mês</span>
+                                <span class="font-bold text-accent">R$ 2.000,00</span>
+                            </div>
+                            <div class="flex justify-between items-center py-2">
+                                <span class="text-gray-400">3 vendas Enterprise/mês</span>
+                                <span class="font-bold text-accent">R$ 1.500,00</span>
+                            </div>
+                            <div class="flex justify-between items-center pt-3 border-t border-accent/30">
+                                <span class="font-bold">Total mensal</span>
+                                <span class="font-bold text-2xl text-accent">R$ 4.000,00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative">
+                    <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                        <h3 class="text-2xl font-bold mb-6 text-center">Torne-se um Afiliado</h3>
+                        
+                        <form id="affiliateForm" class="space-y-4" onsubmit="handleAffiliateSubmit(event)">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-1">Nome Completo</label>
+                                <input type="text" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="Seu nome">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-1">E-mail</label>
+                                <input type="email" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="seu@email.com">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-1">WhatsApp</label>
+                                <input type="tel" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="(11) 99999-9999">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-400 mb-1">Como pretende divulgar?</label>
+                                <select class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors">
+                                    <option>Redes Sociais (Instagram/TikTok)</option>
+                                    <option>Grupos de WhatsApp</option>
+                                    <option>Parcerias com lojas</option>
+                                    <option>Indicações pessoais</option>
+                                    <option>Outros</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-lg bg-gradient-to-r from-accent to-yellow-600 text-white font-bold text-lg hover:shadow-lg hover:shadow-accent/30 transition-all transform hover:scale-[1.02] mt-4">
+                                Quero ser Afiliado Agora
+                            </button>
+                        </form>
+
+                        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                Gratuito
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                Sem mensalidade
+                            </span>
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-check-circle text-green-500"></i>
+                                Pagamento em 7 dias
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Floating Badge -->
+                    <div class="absolute -top-4 -right-4 bg-gradient-to-r from-green-500 to-green-600 text-white px-4 py-2 rounded-full font-bold shadow-lg animate-bounce">
+                        <i class="fas fa-fire mr-1"></i>
+                        Hot Opportunity
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculadora" class="py-20 lg:py-32">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Calcule seu <span class="gradient-text">Retorno sobre Investimento</span></h2>
+                <p class="text-gray-400">Veja quanto você economiza protegendo seu veículo vs. o risco de perda total</p>
+            </div>
+
+            <div class="glass-effect rounded-2xl p-8 border border-gray-800">
+                <div class="grid md:grid-cols-2 gap-8 mb-8">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Valor do seu veículo (FIPE)</label>
+                        <input type="range" id="vehicleValue" min="20000" max="500000" value="80000" step="5000" class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary" oninput="updateCalculator()">
+                        <div class="flex justify-between text-sm text-gray-500 mt-1">
+                            <span>R$ 20k</span>
+                            <span id="vehicleValueDisplay" class="text-primary font-bold">R$ 80.000</span>
+                            <span>R$ 500k</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Chance de roubo na sua região</label>
+                        <select id="riskLevel" class="w-full px-4 py-2 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none" onchange="updateCalculator()">
+                            <option value="low">Baixa (até 2% ao ano)</option>
+                            <option value="medium" selected>Média (3-5% ao ano)</option>
+                            <option value="high">Alta (acima de 5% ao ano)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="bg-gray-900/50 rounded-xl p-6 text-center border border-gray-800">
+                        <p class="text-gray-400 text-sm mb-2">Prejuízo esperado (5 anos)</p>
+                        <p id="expectedLoss" class="text-2xl font-bold text-red-400">R$ 12.000</p>
+                        <p class="text-xs text-gray-600 mt-1">Sem proteção</p>
+                    </div>
+
+                    <div class="bg-gray-900/50 rounded-xl p-6 text-center border border-gray-800">
+                        <p class="text-gray-400 text-sm mb-2">Custo da proteção (5 anos)</p>
+                        <p id="protectionCost" class="text-2xl font-bold text-primary">R$ 3.594</p>
+                        <p class="text-xs text-gray-600 mt-1">Plano Pro Fleet</p>
+                    </div>
+
+                    <div class="bg-primary/10 rounded-xl p-6 text-center border border-primary/30">
+                        <p class="text-gray-400 text-sm mb-2">Economia líquida</p>
+                        <p id="savings" class="text-2xl font-bold text-green-400">R$ 8.406</p>
+                        <p class="text-xs text-green-600/70 mt-1">+ tranquilidade</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 p-4 bg-green-500/10 border border-green-500/20 rounded-lg flex items-start gap-3">
+                    <i class="fas fa-info-circle text-green-500 mt-1"></i>
+                    <p class="text-sm text-gray-300">
+                        <strong>Por que proteger?</strong> Além da recuperação do veículo (98,5% de taxa de sucesso), você evita o transtorno de ficar sem carro, perda de itens pessoais e aumento do seguro após sinistro.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="depoimentos" class="py-20 bg-dark/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">O que nossos <span class="gradient-text">clientes dizem</span></h2>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-effect rounded-xl p-6 hover-lift">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Meu carro foi roubado em SP e recuperamos em 45 minutos graças ao bloqueio remoto. O suporte foi incrível do início ao fim."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-primary/20 rounded-full flex items-center justify-center font-bold text-primary">RM</div>
+                        <div>
+                            <p class="font-semibold">Ricardo Mendes</p>
+                            <p class="text-sm text-gray-500">Pro Fleet - São Paulo</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 hover-lift">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Sou afiliado e já ganhei R$ 3.200 no primeiro mês indicando para amigos e clientes da minha oficina. O sistema é muito fácil de vender."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-accent/20 rounded-full flex items-center justify-center font-bold text-accent">FS</div>
+                        <div>
+                            <p class="font-semibold">Fernando Silva</p>
+                            <p class="text-sm text-gray-500">Afiliado - Curitiba</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-xl p-6 hover-lift">
+                    <div class="flex text-yellow-400 mb-4">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-300 mb-4">"Instalamos em toda a frota da empresa (23 veículos). Reduzimos em 40% o consumo de combustível apenas com o controle de rotas."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-secondary/20 rounded-full flex items-center justify-center font-bold text-secondary">AC</div>
+                        <div>
+                            <p class="font-semibold">Ana Costa</p>
+                            <p class="text-sm text-gray-500">Enterprise - Rio de Janeiro</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-center mb-12">Perguntas <span class="gradient-text">Frequentes</span></h2>
+            
+            <div class="space-y-4" id="faqContainer">
+                <div class="glass-effect rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold">Como funciona a instalação?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-400">
+                        A instalação é feita por técnicos certificados em aproximadamente 1 hora, sem danificar a fiação original do veículo. Agendamos na sua casa ou escritório, sem custo adicional nas capitais.
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold">Posso cancelar a mensalidade quando quiser?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-400">
+                        Sim! Não trabalhamos com fidelidade. Você pode cancelar a qualquer momento sem multa. O rastreador continua funcionando para monitoramento local, mas perde o acesso remoto e o bloqueio.
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold">O que acontece se o ladrão tentar remover o rastreador?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-400">
+                        Nossos rastreadores possuem alerta anti-remoção (tamper). Se alguém tentar desligar ou remover, você recebe notificação imediata e nossa central aciona a recuperação. Além disso, o bloqueio pode ser acionado remotamente.
+                    </div>
+                </div>
+
+                <div class="glass-effect rounded-lg overflow-hidden">
+                    <button class="w-full px-6 py-4 text-left flex justify-between items-center hover:bg-gray-800/50 transition-colors" onclick="toggleFaq(this)">
+                        <span class="font-semibold">Como recebo minhas comissões como afiliado?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="hidden px-6 pb-4 text-gray-400">
+                        As comissões são pagas via PIX ou transferência bancária em até 7 dias úteis após a confirmação da instalação. Você acompanha tudo em tempo real pelo painel do afiliado.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contato" class="py-20 bg-gradient-to-t from-dark to-darker">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-effect rounded-2xl p-8 md:p-12 border border-gray-800">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-4">Fale com um <span class="gradient-text">Especialista</span></h2>
+                    <p class="text-gray-400">Tire suas dúvidas e receba uma proposta personalizada em minutos</p>
+                </div>
+
+                <form class="space-y-6" onsubmit="handleContactSubmit(event)">
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">Nome</label>
+                            <input type="text" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="Seu nome">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">WhatsApp</label>
+                            <input type="tel" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="(11) 99999-9999">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">E-mail</label>
+                        <input type="email" required class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="seu@email.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Interesse</label>
+                        <select class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors">
+                            <option>Quero proteger meu veículo particular</option>
+                            <option>Quero proteger minha frota empresarial</option>
+                            <option>Quero ser afiliado/revendedor</option>
+                            <option>Dúvidas sobre o serviço</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">Mensagem (opcional)</label>
+                        <textarea rows="4" class="w-full px-4 py-3 rounded-lg bg-gray-900 border border-gray-700 focus:border-primary focus:outline-none transition-colors" placeholder="Conte-nos mais sobre sua necessidade..."></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg hover:shadow-xl hover:shadow-primary/30 transition-all transform hover:scale-[1.02]">
+                        Enviar Solicitação
+                    </button>
+                </form>
+
+                <div class="mt-8 flex flex-col md:flex-row justify-center items-center gap-6 text-gray-400">
+                    <a href="https://wa.me/5511999999999" target="_blank" class="flex items-center gap-2 hover:text-green-400 transition-colors">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                        <span>WhatsApp Direto</span>
+                    </a>
+                    <span class="hidden md:block">|</span>
+                    <a href="mailto:contato@securecar.pro" class="flex items-center gap-2 hover:text-primary transition-colors">
+                        <i class="fas fa-envelope text-xl"></i>
+                        <span>contato@securecar.pro</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-darker border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-primary to-secondary rounded-lg flex items-center justify-center">
+                            <i class="fas fa-satellite-dish text-white text-sm"></i>
+                        </div>
+                        <span class="text-xl font-bold">Secure<span class="text-primary">Car</span></span>
+                    </div>
+                    <p class="text-gray-500 text-sm leading-relaxed max-w-sm">
+                        Proteção veicular inteligente com tecnologia de ponta. Mais de 15 mil veículos protegidos em todo o Brasil.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Produtos</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">Starter GPS</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Pro Fleet</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Enterprise</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Programa de Afiliados</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-bold mb-4">Suporte</h4>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li><a href="#" class="hover:text-primary transition-colors">Central de Ajuda</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Rastrear meu veículo</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Área do Cliente</a></li>
+                        <li><a href="#" class="hover:text-primary transition-colors">Blog</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-600 text-sm">© 2024 SecureCar Pro. Todos os direitos reservados.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-all">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-primary hover:text-white transition-all">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 rounded-full bg-gray-900 flex items-center justify-center text-gray-400 hover:bg-green-500 hover:text-white transition-all">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Simulator -->
+    <div id="simulatorModal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeSimulator()"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-lg p-4">
+            <div class="glass-effect rounded-2xl p-6 border border-gray-800 relative">
+                <button onclick="closeSimulator()" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+                
+                <h3 class="text-2xl font-bold mb-4">Simulador de Proteção</h3>
+                <p class="text-gray-400 mb-6">Descubra qual plano é ideal para você em 30 segundos</p>
+                
+                <div class="space-y-4" id="simulatorSteps">
+                    <div class="step active">
+                        <p class="font-semibold mb-3">1. Qual tipo de veículo?</p>
+                        <div class="grid grid-cols-2 gap-3">
+                            <button onclick="nextStep('carro')" class="p-4 rounded-lg border border-gray-700 hover:border-primary hover:bg-primary/5 transition-all text-left">
+                                <i class="fas fa-car text-2xl mb-2 text-primary"></i>
+                                <p class="font-medium">Carro/Moto</p>
+                            </button>
+                            <button onclick="nextStep('frota')" class="p-4 rounded-lg border border-gray-700 hover:border-primary hover:bg-primary/5 transition-all text-left">
+                                <i class="fas fa-truck text-2xl mb-2 text-accent"></i>
+                                <p class="font-medium">Frota/Empresa</p>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scroll
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Calculator Logic
+        function updateCalculator() {
+            const value = parseInt(document.getElementById('vehicleValue').value);
+            const risk = document.getElementById('riskLevel').value;
+            
+            document.getElementById('vehicleValueDisplay').textContent = 'R$ ' + value.toLocaleString('pt-BR');
+            
+            let riskRate = 0.03; // medium default
+            if (risk === 'low') riskRate = 0.015;
+            if (risk === 'high') riskRate = 0.08;
+            
+            const annualRisk = value * riskRate;
+            const fiveYearLoss = annualRisk * 5;
+            const protectionCost = 499 + (59.90 * 12 * 5); // Pro Fleet example
+            
+            document.getElementById('expectedLoss').textContent = 'R$ ' + Math.round(fiveYearLoss).toLocaleString('pt-BR');
+            document.getElementById('protectionCost').textContent = 'R$ ' + Math.round(protectionCost).toLocaleString('pt-BR');
+            
+            const savings = fiveYearLoss - protectionCost;
+            document.getElementById('savings').textContent = 'R$ ' + Math.round(savings).toLocaleString('pt-BR');
+        }
+
+        // FAQ Toggle
+        function toggleFaq(button) {
+            const content = button.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (content.classList.contains('hidden')) {
+                content.classList.remove('hidden');
+                icon.style.transform = 'rotate(180deg)';
+            } else {
+                content.classList.add('hidden');
+                icon.style.transform = 'rotate(0)';
+            }
+        }
+
+        // Plan Selection
+        function selectPlan(plan) {
+            const messages = {
+                'starter': 'Olá! Tenho interesse no plano Starter GPS (R$ 299 + R$ 39,90/mês). Pode me passar mais informações?',
+                'pro': 'Olá! Tenho interesse no plano Pro Fleet (R$ 499 + R$ 59,90/mês). Quero proteção com bloqueio remoto.',
+                'enterprise': 'Olá! Tenho interesse no plano Enterprise para minha frota. Podemos agendar uma reunião?'
+            };
+            
+            const message = encodeURIComponent(messages[plan]);
+            window.open(`https://wa.me/5511999999999?text=${message}`, '_blank');
+        }
+
+        // Form Submissions
+        function handleAffiliateSubmit(e) {
+            e.preventDefault();
+            alert('Cadastro recebido! Nossa equipe entrará em contato em até 24h para ativar seu painel de afiliado.');
+            e.target.reset();
+        }
+
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            alert('Mensagem enviada com sucesso! Um consultor entrará em contato em breve.');
+            e.target.reset();
+        }
+
+        // Simulator Modal
+        function openSimulator() {
+            document.getElementById('simulatorModal').classList.remove('hidden');
+        }
+
+        function closeSimulator() {
+            document.getElementById('simulatorModal').classList.add('hidden');
+        }
+
+        let simulatorType = '';
+        
+        function nextStep(type) {
+            simulatorType = type;
+            const container = document.getElementById('simulatorSteps');
+            
+            if (type === 'carro') {
+                container.innerHTML = `
+                    <div class="step active">
+                        <p class="font-semibold mb-3">2. Qual seu principal medo?</p>
+                        <div class="space-y-2">
+                            <button onclick="finishSimulator('starter')" class="w-full p-4 rounded-lg border border-gray-700 hover:border-primary hover:bg-primary/5 transition-all text-left">
+                                <i class="fas fa-map-marker-alt mr-2 text-primary"></i>
+                                Quero saber onde meu carro está
+                            </button>
+                            <button onclick="finishSimulator('pro')" class="w-full p-4 rounded-lg border border-gray-700 hover:border-primary hover:bg-primary/5 transition-all text-left">
+                                <i class="fas fa-lock mr-2 text-secondary"></i>
+                                Quero poder bloquear o carro se roubarem
+                            </button>
+                        </div>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = `
+                    <div class="step active">
+                        <p class="font-semibold mb-3">2. Quantos veículos na frota?</p>
+                        <div class="space-y-2">
+                            <button onclick="finishSimulator('pro')" class="w-full p-4 rounded-lg border border-gray-700 hover:border-primary hover:bg-primary/5 transition-all text-left">
+                                <span class="font-bold mr-2">1-5</span> veículos
+                            </button>
+                            <button onclick="finishSimulator('enterprise')" class="w-full p-4 rounded-lg border border-gray-700 hover:border-primary hover:bg-primary/5 transition-all text-left">
+                                <span class="font-bold mr-2">6+</span> veículos
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function finishSimulator(plan) {
+            closeSimulator();
+            setTimeout(() => {
+                selectPlan(plan);
+            }, 300);
+        }
+
+        // Initialize calculator
+        updateCalculator();
+
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-slide-up');
+                    entry.target.style.opacity = '1';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.glass-effect').forEach((el) => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
